@@ -72,7 +72,6 @@ header { position: sticky; top: 0; z-index: 20; display: flex; align-items: cent
 .env { display: inline-flex; align-items: center; gap: 6px; font-size: var(--f12); color: var(--muted); border: 1px solid var(--border); border-radius: 999px; padding: 2px 10px; white-space: nowrap; }
 .env .lock { color: var(--ok); }
 .dbpick { font: inherit; font-size: var(--f12); color: var(--text); background: var(--surface); border: 1px solid var(--border); border-radius: 999px; padding: 2px 8px; cursor: pointer; }
-.dbpick.proxy { border-color: var(--accent); color: var(--accent); }
 nav { margin-left: auto; display: flex; gap: 2px; }
 nav button, nav a { border: 0; background: none; color: var(--muted); height: 52px; padding: 0 var(--s3); cursor: pointer; font-size: var(--f14);
   text-decoration: none; display: inline-flex; align-items: center; border-bottom: 2px solid transparent; border-radius: 0; }
@@ -987,7 +986,6 @@ getJSON("/api/databases").then(r => {
   const sel = $("#dbpick");
   sel.innerHTML = r.options.map(o => `<option value="${esc(o.key)}">${esc(o.label)} DB</option>`).join("");
   sel.value = r.current;
-  sel.classList.toggle("proxy", r.current !== "local");
   sel.onchange = async () => {
     const res = await fetch("/api/database", {method: "POST", headers: {"Content-Type": "application/json"}, body: JSON.stringify({key: sel.value})});
     if (res.status === 401) return toLogin();

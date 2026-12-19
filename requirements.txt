@@ -1,4 +1,3 @@
 pymysql
 fastapi
 uvicorn[standard]
-PySocks
